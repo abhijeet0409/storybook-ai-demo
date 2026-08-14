@@ -51,12 +51,17 @@ Validation included:
 - Fixing the documentation integration issue with the Storybook blocks import.
 - Verifying the generated Card and Input documentation rendered correctly in Storybook.
 
-## 6. CI Validation
+## 6. Storybook Verification
+The generated Card and Input documentation was verified by running Storybook locally and checking that the documentation pages rendered correctly. The Card page was checked for props, descriptions, stories, images, loading and empty states. The Input page was checked for props, required, error, disabled, and controlled-value states.
+
+## 7. CI Validation
 The project was committed to Git and pushed to GitHub.
 
 GitHub Actions CI was then triggered by the push and completed successfully with a green check.
 
-## 7. Result
+## 8. Result
 AI was used as a development assistant rather than blindly accepting generated code. The workflow was:
 
 Context ? Prompt ? AI Generation ? Human Validation ? Storybook Verification ? CI Validation
+
+
