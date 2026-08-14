@@ -1,0 +1,67 @@
+import { Meta, Canvas, Story, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as InputStories from './Input.stories';
+
+<Meta of={InputStories} />
+
+# Input
+
+`Input` is a labeled text field used for collecting single-line user input in forms.
+It supports a placeholder, a controlled `value`, required-field marking, disabled state,
+and inline validation error messaging. It does not manage its own state — the consuming
+form is responsible for passing `value` and handling `onChange`.
+
+## Props
+
+| Prop | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `label` | `string` | Yes | — | Text label rendered above the field. |
+| `placeholder` | `string` | No | — | Placeholder text shown when the field is empty. |
+| `value` | `string` | No | — | Controlled value of the field. |
+| `error` | `string` | No | — | Validation message. When set, the field is marked `aria-invalid` and the message is linked via `aria-describedby`. |
+| `disabled` | `boolean` | No | `false` | Disables the field. |
+| `required` | `boolean` | No | `false` | Appends a `*` to the label to indicate a required field. |
+| `onChange` | `(value: string) => void` | No | — | Called with the new string value on every keystroke. |
+
+<ArgTypes of={InputStories} />
+
+## Edge States
+
+- **Empty**: with no `value`, the `placeholder` (if provided) is shown.
+- **Required**: adds a visual `*` next to the label. This is presentational only —
+  actual required-field validation must be handled by the parent form.
+- **Error**: rendering `error` adds an error message below the field and sets
+  `aria-invalid="true"` plus `aria-describedby` for accessibility. `error` and
+  `required` are commonly combined, e.g. a required field left blank on submit.
+- **Disabled**: prevents interaction; typically paired with an existing `value`.
+
+## Stories
+
+### Default
+A minimal field with a label and placeholder.
+
+<Canvas of={InputStories.Default} />
+
+### WithValue
+A pre-filled controlled field.
+
+<Canvas of={InputStories.WithValue} />
+
+### Required
+A required field, shown via the `*` marker.
+
+<Canvas of={InputStories.Required} />
+
+### WithError
+A field with an invalid value and an associated error message.
+
+<Canvas of={InputStories.WithError} />
+
+### RequiredWithError
+The realistic combination of a required field that was left empty and failed validation.
+
+<Canvas of={InputStories.RequiredWithError} />
+
+### Disabled
+A non-interactive field with an existing value.
+
+<Canvas of={InputStories.Disabled} />

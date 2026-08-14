@@ -1,0 +1,68 @@
+import { Meta, Canvas, Story, ArgTypes } from '@storybook/addon-docs/blocks';
+import * as CardStories from './Card.stories';
+
+<Meta of={CardStories} />
+
+# Card
+
+`Card` is a content container used to display a titled summary, optionally with a
+description and an image. It also handles two mutually-exclusive presentational
+states — `isLoading` and `isEmpty` — which each replace the normal card body with
+a dedicated placeholder.
+
+## Props
+
+| Prop | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `title` | `string` | Yes | — | The card's heading text. |
+| `description` | `string` | No | — | Optional supporting text rendered below the title. |
+| `isLoading` | `boolean` | No | `false` | When `true`, renders a loading placeholder instead of the card content. |
+| `isEmpty` | `boolean` | No | `false` | When `true`, renders an empty-state placeholder instead of the card content. |
+| `imageUrl` | `string` | No | — | Optional image URL rendered above the title. |
+
+<ArgTypes of={CardStories} />
+
+## Edge States
+
+- **Loading**: when `isLoading` is `true`, the component short-circuits and renders
+  only a `card-loading` placeholder — `title`, `description`, and `imageUrl` are
+  ignored while loading.
+- **Empty**: when `isEmpty` is `true` (and `isLoading` is `false`), the component
+  renders a `card-empty` placeholder instead of the normal content.
+- **No image**: `imageUrl` is optional; when omitted, no `<img>` is rendered.
+- **No description**: `description` is optional; when omitted, no paragraph is rendered.
+
+> Note: if both `isLoading` and `isEmpty` are `true`, `isLoading` takes precedence,
+> since the component checks it first.
+
+## Stories
+
+### Default
+A card with a title and a short description.
+
+<Canvas of={CardStories.Default} />
+
+### WithDescription
+A card demonstrating a longer, more detailed description.
+
+<Canvas of={CardStories.WithDescription} />
+
+### WithImage
+A card with a title, description, and image.
+
+<Canvas of={CardStories.WithImage} />
+
+### TitleOnly
+A card with only the required `title` prop set — no description or image.
+
+<Canvas of={CardStories.TitleOnly} />
+
+### Loading
+The loading placeholder state.
+
+<Canvas of={CardStories.Loading} />
+
+### Empty
+The empty-state placeholder.
+
+<Canvas of={CardStories.Empty} />

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Card } from './Card';
+import './components.css';
 
 const meta: Meta<typeof Card> = {
   title: 'Components/Card',
   component: Card,
-  tags: ['autodocs'],
 };
 
 export default meta;
@@ -13,37 +13,43 @@ type Story = StoryObj<typeof Card>;
 
 export const Default: Story = {
   args: {
-    title: 'React Component Library',
-    description: 'Reusable components documented with Storybook.',
+    title: 'Project Alpha',
+    description: 'Track sprint progress and manage your team\u2019s tasks in one place.',
+  },
+};
+
+export const WithDescription: Story = {
+  args: {
+    title: 'Quarterly Report',
+    description:
+      'A comprehensive breakdown of Q3 performance metrics, including revenue growth, user acquisition trends, and operational efficiency improvements.',
   },
 };
 
 export const WithImage: Story = {
   args: {
-    title: 'Frontend Development',
-    description: 'Build scalable and reusable user interfaces.',
-    imageUrl: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800',
+    title: 'Product Launch',
+    description: 'Introducing our redesigned dashboard experience.',
+    imageUrl: 'https://picsum.photos/400/240',
   },
 };
 
-export const LongDescription: Story = {
+export const TitleOnly: Story = {
   args: {
-    title: 'AI-Powered Documentation',
-    description:
-      'Use AI to automatically generate Storybook stories, cover component variations and edge states, and create documentation that helps developers understand how components should be used.',
+    title: 'Draft Document',
   },
 };
 
 export const Loading: Story = {
   args: {
-    title: 'Loading content',
+    title: 'Project Alpha',
     isLoading: true,
   },
 };
 
 export const Empty: Story = {
   args: {
-    title: 'No results',
+    title: 'Project Alpha',
     isEmpty: true,
   },
 };

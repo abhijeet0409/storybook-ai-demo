@@ -5,6 +5,7 @@ export interface InputProps {
   error?: string;
   disabled?: boolean;
   required?: boolean;
+  onChange?: (value: string) => void;
 }
 
 export const Input = ({
@@ -14,6 +15,7 @@ export const Input = ({
   error,
   disabled = false,
   required = false,
+  onChange,
 }: InputProps) => (
   <div className="input-group">
     <label>
@@ -25,7 +27,7 @@ export const Input = ({
       placeholder={placeholder}
       value={value}
       disabled={disabled}
-      readOnly
+      onChange={(e) => onChange?.(e.target.value)}
       aria-invalid={!!error}
       aria-describedby={error ? `${label}-error` : undefined}
     />

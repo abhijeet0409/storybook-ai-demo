@@ -5,7 +5,6 @@ import './components.css';
 const meta: Meta<typeof Input> = {
   title: 'Components/Input',
   component: Input,
-  tags: ['autodocs'],
 };
 
 export default meta;
@@ -14,16 +13,15 @@ type Story = StoryObj<typeof Input>;
 
 export const Default: Story = {
   args: {
-    label: 'Name',
-    placeholder: 'Enter your name',
+    label: 'Email',
+    placeholder: 'Enter your email',
   },
 };
 
 export const WithValue: Story = {
   args: {
-    label: 'Name',
-    value: 'Abhijeet Sharma',
-    placeholder: 'Enter your name',
+    label: 'Email',
+    value: 'abhijeet@example.com',
   },
 };
 
@@ -35,18 +33,26 @@ export const Required: Story = {
   },
 };
 
-export const Error: Story = {
+export const WithError: Story = {
   args: {
     label: 'Email',
-    placeholder: 'Enter your email',
+    value: 'abhijeet@example',
     error: 'Please enter a valid email address',
+  },
+};
+
+export const RequiredWithError: Story = {
+  args: {
+    label: 'Email',
+    required: true,
+    error: 'Email is required',
   },
 };
 
 export const Disabled: Story = {
   args: {
-    label: 'Username',
-    placeholder: 'This field is disabled',
+    label: 'Email',
+    value: 'abhijeet@example.com',
     disabled: true,
   },
 };
