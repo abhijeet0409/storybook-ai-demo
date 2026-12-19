@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { expect, within } from 'storybook/test';
 import { Input } from './Input';
 import './components.css';
 
@@ -31,6 +32,10 @@ export const Required: Story = {
     placeholder: 'Enter your email',
     required: true,
   },
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByRole('textbox', { name: /Email/ });
+    await expect(input).toBeRequired();
+  },
 };
 
 export const WithError: Story = {
@@ -38,6 +43,10 @@ export const WithError: Story = {
     label: 'Email',
     value: 'abhijeet@example',
     error: 'Please enter a valid email address',
+  },
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByRole('textbox', { name: 'Email' });
+    await expect(input).toHaveAccessibleDescription('Please enter a valid email address');
   },
 };
 
