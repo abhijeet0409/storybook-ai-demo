@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 export interface InputProps {
   label: string;
   placeholder?: string;
@@ -16,26 +18,33 @@ export const Input = ({
   disabled = false,
   required = false,
   onChange,
-}: InputProps) => (
-  <div className="input-group">
-    <label>
-      {label}
-      {required && ' *'}
-    </label>
+}: InputProps) => {
+  const inputId = useId();
+  const errorId = inputId + '-error';
 
-    <input
-      placeholder={placeholder}
-      value={value}
-      disabled={disabled}
-      onChange={(e) => onChange?.(e.target.value)}
-      aria-invalid={!!error}
-      aria-describedby={error ? `${label}-error` : undefined}
-    />
+  return (
+    <div className="input-group">
+      <label htmlFor={inputId}>
+        {label}
+        {required && ' *'}
+      </label>
 
-    {error && (
-      <span id={`${label}-error`} className="input-error">
-        {error}
-      </span>
-    )}
-  </div>
-);
+      <input
+        id={inputId}
+        required={required}
+        placeholder={placeholder}
+        value={value}
+        disabled={disabled}
+        onChange={(e) => onChange?.(e.target.value)}
+        aria-invalid={!!error}
+        aria-describedby={error ? errorId : undefined}
+      />
+
+      {error && (
+        <span id={errorId} className="input-error">
+          {error}
+        </span>
+      )}
+    </div>
+  );
+};

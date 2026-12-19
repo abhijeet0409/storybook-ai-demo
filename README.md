@@ -26,14 +26,14 @@ See [`AI_WORKFLOW.md`](./AI_WORKFLOW.md) for a full write-up of how AI was used 
  
 ### Prerequisites
  
-- Node.js 18+
+- Node.js 24 (the same version used by CI)
 - npm
 ### Installation
  
 ```bash
 git clone https://github.com/abhijeet0409/storybook-ai-demo.git
 cd storybook-ai-demo
-npm install
+npm ci
 ```
  
 ### Run the app
@@ -57,6 +57,17 @@ npm run build            # type-check + production build of the app
 npm run build-storybook  # static Storybook build
 ```
  
+### Test component stories
+
+```bash
+npx playwright install chromium
+npm test
+```
+
+On Linux CI, use `npx playwright install --with-deps chromium` to include system
+libraries. To test with an existing Chromium installation, set
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its executable path before running `npm test`.
+
 ### Lint
  
 ```bash
@@ -72,23 +83,15 @@ storybook-ai-demo/
 ├── public/                # Static assets
 ├── src/
 │   ├── components/
-│   │   ├── Button/
-│   │   │   ├── Button.tsx
-│   │   │   └── Button.stories.tsx
-│   │   ├── Input/
-│   │   │   ├── Input.tsx
-│   │   │   ├── Input.stories.tsx
-│   │   │   └── Input.mdx
-│   │   └── Card/
-│   │       ├── Card.tsx
-│   │       ├── Card.stories.tsx
-│   │       └── Card.mdx
-│   └── ...
+│   │   ├── Button.tsx and Button.stories.tsx
+│   │   ├── Input.tsx, Input.stories.tsx, and Input.mdx
+│   │   └── Card.tsx, Card.stories.tsx, and Card.mdx
+│   └── stories/          # Storybook example stories
 ├── AI_WORKFLOW.md          # Documents the AI-assisted generation process
 └── package.json
 ```
  
-> Actual file layout may vary slightly — check the `src` directory for the current structure.
+
  
 ## The AI Workflow (Summary)
  
@@ -99,7 +102,3 @@ storybook-ai-demo/
 5. **Validation** — Generated props were checked against actual component types, the build and Storybook were run locally, and a docs-import bug was fixed by hand.
 6. **CI** — Verified with a green GitHub Actions run after pushing.
 Full details in [`AI_WORKFLOW.md`](./AI_WORKFLOW.md).
- 
-## License
- 
-This project is licensed under the [MIT License](./LICENSE) © 2026 Abhijeet.
